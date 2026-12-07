@@ -85,8 +85,8 @@ async function startScrollAnimations() {
       },
       onUpdate: () => paintEmbers(),
     });
-    scroll.to(portrait, { '--crop': '0%', '--zoom': 1, duration: .48, ease: 'none' }, 0);
-    scroll.to(portrait, { '--edge-fade': '32%', duration: .58, ease: 'none' }, .42);
+    scroll.to(portrait, { '--zoom': 1, duration: .48, ease: 'none' }, 0);
+    scroll.to(portrait, { '--edge-fade': '28%', duration: .58, ease: 'none' }, .42);
     scroll.fromTo(emberState, { spread: 0 }, { spread: 1, duration: .62, ease: 'none' }, .38);
     return () => {
       emberState.spread = 0;
@@ -116,7 +116,7 @@ async function startEmbers() {
     const direction = index % 2 ? 1 : -1;
     const y = Math.random() * 1.88 - .94;
     const edge = Math.random();
-    positions[index * 3] = direction * (.76 + edge * .08);
+    positions[index * 3] = direction * ((direction < 0 ? .42 : .67) + edge * .13);
     positions[index * 3 + 1] = y;
     drifts[index * 2] = direction * (.10 + Math.random() * .26);
     drifts[index * 2 + 1] = -(.16 + Math.random() * .72);
