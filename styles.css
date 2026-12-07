@@ -41,10 +41,10 @@ nav a:hover,.text-link:hover,.footer a:hover { color: var(--accent-hover); }
 .button { display: inline-flex; justify-content: space-between; align-items: center; gap: 18px; padding: 13px 21px; border: 0; border-radius: 100px; color: #211609; background: var(--accent); font: inherit; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
 .button:hover { background: var(--accent-hover); transform: translateY(-2px); }
 .text-link { display: inline-block; font-weight: 700; }
-.hero-art { position: absolute; inset: 0 0 0 max(31%, calc(50% - 365px)); }
+.hero-art { position: absolute; inset: 0 3% 0 max(38%, calc(50% - 275px)); }
 .hero-art::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 58% 58%, #9f50152b, transparent 66%); pointer-events: none; }
 .portrait-frame {
-  --zoom: 1.1; --edge-fade: 0%;
+  --zoom: 1.03; --edge-fade: 0%;
   position: absolute; inset: 0; overflow: hidden;
   mask-image:
     linear-gradient(90deg, transparent, #000 43%, #000 77%, transparent 100%),
@@ -52,7 +52,7 @@ nav a:hover,.text-link:hover,.footer a:hover { color: var(--accent-hover); }
     radial-gradient(ellipse at 58% 37%, #000 calc(72% - var(--edge-fade)), transparent 100%);
   mask-composite: intersect;
 }
-.portrait-frame img { object-position: 50% 24%; transform: scale(var(--zoom)); transform-origin: 57% 39%; }
+.portrait-frame img { object-position: 50% 20%; transform: scale(var(--zoom)); transform-origin: 57% 39%; }
 .portrait-frame::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse at var(--light-x, 46%) var(--light-y, 56%), #ffb14685, #f8823924 29%, transparent 56%);
@@ -130,7 +130,7 @@ textarea { resize: vertical; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-block: 24px; color: var(--muted); font-size: 14px; }
 @media (max-width: 760px) {
   .hero { align-items: start; min-height: auto; padding-block: 47px clamp(290px, 86vw, 450px); }
-  .hero-art { inset: auto 0 0; height: clamp(340px, 100vw, 540px); }
+  .hero-art { inset: auto 5% 0; height: clamp(310px, 91vw, 490px); }
   .portrait-frame {
     mask-image:
       linear-gradient(90deg, transparent, #000 21%, #000 79%, transparent),
