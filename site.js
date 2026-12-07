@@ -50,8 +50,14 @@ async function startScrollAnimations() {
     import('https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger.js'),
   ]);
   gsap.registerPlugin(ScrollTrigger);
-  document.querySelector('.service-list').addEventListener('toggle', () => ScrollTrigger.refresh(), { capture: true });
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.fromTo('.service-line', { '--service-progress': 0 }, {
+      '--service-progress': 1, ease: 'none',
+      scrollTrigger: { trigger: '.service-list', start: 'top 72%', end: 'bottom 65%', scrub: .45 },
+    });
+    for (const entry of document.querySelectorAll('.service-entry')) {
+      ScrollTrigger.create({ trigger: entry, start: 'top 72%', end: 'bottom 48%', toggleClass: 'is-active' });
+    }
     if (scrollY < 100) {
       gsap.from('.intro', { y: 22, opacity: 0, duration: 0.75, stagger: 0.075, ease: 'power3.out', clearProps: 'transform,opacity' });
     }
