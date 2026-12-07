@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=editorial">
-  <script defer src="./site.js?v=editorial"></script>
+  <link rel="stylesheet" href="./styles.css?v=experience-graph">
+  <script defer src="./site.js?v=experience-graph"></script>
   <script defer src="./cursor.js?v=copper-gold"></script>
 </head>
 <body id="top">
@@ -67,14 +67,6 @@
           </div>
         </details>
         <details class="service-row" name="services">
-          <summary><span class="service-title">Interactive 3D &amp; Data Visualization</span><span class="service-toggle" aria-hidden="true"></span></summary>
-          <div class="service-detail">
-            <p>Let customers rotate a product, explain a process with an animated diagram, or give users a dashboard they can explore. I build 3D scenes, animated SVG or isometric illustrations, and interactive charts, including 3D graphs when depth helps explain the data.</p>
-            <p class="service-stack">Three.js · WebGL · GSAP · ScrollTrigger · SVG animation · Interactive dashboards · Reduced-motion support</p>
-            <a href="#contact" data-interest="Interactive 3D or data visualization">Discuss an interactive build ↗</a>
-          </div>
-        </details>
-        <details class="service-row" name="services">
           <summary><span class="service-title">Technical consulting</span><span class="service-toggle" aria-hidden="true"></span></summary>
           <div class="service-detail">
             <p>Get a second opinion on your architecture, a plan for a tricky integration, or help diagnosing slow pages and APIs. I can turn the findings into a prioritized plan your team can implement.</p>
@@ -98,6 +90,26 @@
           <p class="eyebrow">Experience</p>
           <h2>Engineering <em>background.</em></h2>
           <p class="experience-stat"><strong>3<span>+</span></strong> years in professional software development</p>
+          <svg class="experience-graph reveal" viewBox="0 0 560 205" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="graph-glow" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ad5221"/>
+                <stop offset="56%" stop-color="#ffb638"/>
+                <stop offset="100%" stop-color="#fff1c7"/>
+              </linearGradient>
+            </defs>
+            <path class="graph-grid" d="M23,101 135,37 M82,114 194,50 M141,127 253,63 M200,140 312,76 M259,153 371,89 M318,166 430,102 M377,179 489,115 M436,192 548,128 M23,101 436,192 M51,85 464,176 M79,69 492,160 M107,53 520,144 M135,37 548,128"/>
+            <path class="graph-stems" d="M40,79 40,91 M127,50 127,88 M172,85 172,109 M266,32 266,102 M305,78 305,127 M387,30 387,127 M454,63 454,135 M537,20 537,134"/>
+            <path class="graph-trace" d="M40,79 L127,50 L172,85 L266,32 L305,78 L387,30 L454,63 L537,20" pathLength="1"/>
+            <circle class="graph-node" cx="40" cy="79" r="3.35"/>
+            <circle class="graph-node" cx="127" cy="50" r="3.35"/>
+            <circle class="graph-node" cx="172" cy="85" r="3.35"/>
+            <circle class="graph-node" cx="266" cy="32" r="3.35"/>
+            <circle class="graph-node" cx="305" cy="78" r="3.35"/>
+            <circle class="graph-node" cx="387" cy="30" r="3.35"/>
+            <circle class="graph-node" cx="454" cy="63" r="3.35"/>
+            <circle class="graph-node" cx="537" cy="20" r="4.8"/>
+          </svg>
         </div>
         <div class="experience-history">
           <ol class="career-track">
@@ -129,7 +141,6 @@
           <dl>
             <div><dt>Application development</dt><dd>Ruby on Rails, Next.js, React, TypeScript</dd></div>
             <div><dt>Data and caching</dt><dd>PostgreSQL, MongoDB, MySQL, Redis</dd></div>
-            <div><dt>Interactive web</dt><dd>Three.js, GSAP, WebGL, SVG</dd></div>
             <div><dt>Infrastructure and delivery</dt><dd>Docker, GitHub Actions, AWS S3</dd></div>
           </dl>
         </div>
@@ -139,7 +150,7 @@
       <div><p class="eyebrow reveal">04 / Contact</p><h2 class="reveal">Have a project<br><em>in mind?</em></h2><p class="lede reveal">Tell me what you’re building, what you need help with and when you’d like to start.</p></div>
       <form class="contact-form reveal">
         <label for="interest">I’m interested in</label>
-        <select id="interest" name="interest"><option>Product or SaaS development</option><option>Website or landing page</option><option>Interactive 3D or data visualization</option><option>Technical consulting</option><option>Paid campaigns or lead generation</option><option>Something else</option></select>
+        <select id="interest" name="interest"><option>Product or SaaS development</option><option>Website or landing page</option><option>Technical consulting</option><option>Paid campaigns or lead generation</option><option>Something else</option></select>
         <label for="brief">Project brief</label>
         <textarea id="brief" name="brief" rows="4" placeholder="A few lines about your idea, timeline or goals…"></textarea>
         <button class="button" type="submit">Open email draft <span aria-hidden="true">↗</span></button>

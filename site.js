@@ -66,6 +66,10 @@ async function startScrollAnimations() {
         }),
       });
     }
+    const graph = document.querySelector('.experience-graph');
+    const drawGraph = gsap.timeline({ scrollTrigger: { trigger: graph, start: 'top 94%', end: 'center 56%', scrub: .35 } });
+    drawGraph.fromTo('.graph-trace', { strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none' });
+    drawGraph.from('.graph-stems, .graph-node', { opacity: 0, stagger: .06, duration: .13 }, .12);
     const scroll = gsap.timeline({
       scrollTrigger: {
         trigger: '.hero-art',

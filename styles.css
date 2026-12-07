@@ -88,6 +88,12 @@ nav a:hover,.text-link:hover,.service-row a:hover,.footer a:hover { color: var(-
 .experience-stat { display: flex; gap: 15px; align-items: center; margin-top: 26px; max-width: 25ch; color: var(--muted); }
 .experience-stat strong { flex: none; color: var(--text); font: 700 clamp(54px, 7vw, 92px)/1 var(--display); letter-spacing: -.075em; }
 .experience-stat span { color: var(--accent); }
+.experience-graph { display: block; width: min(100%, 560px); margin-top: 26px; overflow: visible; }
+.graph-grid,.graph-stems,.graph-trace { fill: none; }
+.graph-grid { stroke: #ffba6040; stroke-width: 1; }
+.graph-stems { stroke: #ffb63885; stroke-width: 1; stroke-dasharray: 2 5; }
+.graph-trace { stroke: url(#graph-glow); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px #f99231ba); }
+.graph-node { fill: #ffe2a3; stroke: #1a191b; stroke-width: 1.6; }
 .experience-history { align-self: center; }
 .career-track { margin: 0; padding: 0; list-style: none; border-left: 1px solid #ffb6387a; }
 .career-track li { position: relative; padding: 0 0 clamp(24px, 4vw, 56px) 26px; }
