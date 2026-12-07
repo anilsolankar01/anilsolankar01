@@ -4,7 +4,7 @@
   const context = canvas.getContext('2d');
   if (!context) return;
 
-  const palette = ['#d6baff', '#fdc6cd', '#a68cff', '#fff0ff'];
+  const palette = ['#ffb638', '#ffd58b', '#ff8538', '#fff3d6'];
   const trail = [];
   const sparks = [];
   let previous = null;
@@ -44,14 +44,14 @@
       if (to.first) continue;
       const fade = Math.max(0, 1 - (time - from.time) / 420);
       context.globalAlpha = fade * 0.42;
-      context.strokeStyle = '#ad82ff';
+      context.strokeStyle = '#f79c31';
       context.lineWidth = 2 + fade * 7;
       context.beginPath();
       context.moveTo(from.x, from.y);
       context.lineTo(to.x, to.y);
       context.stroke();
       context.globalAlpha = fade * 0.88;
-      context.strokeStyle = '#f1d6ff';
+      context.strokeStyle = '#ffe4ad';
       context.lineWidth = 0.5 + fade * 1.4;
       context.stroke();
     }

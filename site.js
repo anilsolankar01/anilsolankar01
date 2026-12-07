@@ -79,13 +79,13 @@ async function startOrbit() {
     return mesh;
   }
 
-  const primary = makeRing(1.95, 0.012, 0xd6baff, 0.9);
+  const primary = makeRing(1.95, 0.012, 0xffb638, 0.9);
   primary.rotation.set(1.12, -0.2, 0.4);
-  const secondary = makeRing(2.08, 0.005, 0xfdc6cd, 0.55);
+  const secondary = makeRing(2.08, 0.005, 0xffd58b, 0.55);
   secondary.rotation.set(1.05, 0.24, -0.4);
-  const glow = makeRing(1.95, 0.035, 0xb069f5, 0.16);
+  const glow = makeRing(1.95, 0.035, 0xff822b, 0.16);
   glow.rotation.copy(primary.rotation);
-  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffe5fb }));
+  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffedc7 }));
   rings.add(spark);
 
   mount.append(renderer.domElement);
