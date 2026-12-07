@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=portrait-deck">
-  <script defer src="./site.js?v=portrait-deck"></script>
+  <link rel="stylesheet" href="./styles.css?v=amber-portrait">
+  <script defer src="./site.js?v=amber-portrait"></script>
   <script defer src="./cursor.js?v=copper-gold"></script>
 </head>
 <body id="top">
@@ -37,37 +37,21 @@
         </div>
       </div>
       <div class="hero-art">
-        <div class="orbit-fallback" aria-hidden="true"></div>
-        <div class="orbit" aria-hidden="true"></div>
-        <div class="portrait-parallax">
-          <div class="portrait-deck" id="portrait-deck">
-            <figure class="portrait print" data-depth="front">
-              <img src="./assets/hero.jpg" width="1000" height="1500" fetchpriority="high" alt="Anil Solankar seated, looking directly at the camera">
-            </figure>
-            <figure class="portrait print" data-depth="left" aria-hidden="true">
-              <img src="./assets/studio.jpg" width="1000" height="1500" decoding="async" alt="Anil seated and looking across the studio">
-            </figure>
-            <figure class="portrait print" data-depth="right" aria-hidden="true">
-              <img src="./assets/detail.jpg" width="1000" height="1500" decoding="async" alt="Anil resting his arms against the back of a wooden chair">
-            </figure>
-          </div>
-        </div>
-        <div class="portrait-controls" hidden aria-label="Studio portrait controls">
-          <button type="button" data-step="-1" aria-label="Previous portrait" aria-controls="portrait-deck">←</button>
-          <output class="portrait-count" aria-live="polite">1 / 3</output>
-          <button type="button" data-step="1" aria-label="Next portrait" aria-controls="portrait-deck">→</button>
-        </div>
+        <figure class="portrait-frame">
+          <img src="./assets/hero.jpg" width="1000" height="1500" fetchpriority="high" alt="Anil Solankar seated, looking directly at the camera">
+        </figure>
+        <div class="portrait-embers" aria-hidden="true"></div>
       </div>
     </section>
     <div class="stack-strip" aria-label="Core technologies"><div class="wrap"><span>Ruby on Rails</span><b>✦</b><span>Next.js</span><b>✦</b><span>React</span><b>✦</b><span>TypeScript</span><b>✦</b><span>PostgreSQL</span></div></div>
     <section class="section wrap" id="services">
       <p class="eyebrow reveal">01 / Services</p>
       <h2 class="reveal">What we can <em>build.</em></h2>
-      <div class="service-grid">
-        <article class="card reveal"><span class="glyph" aria-hidden="true">◇</span><h3>Product &amp; SaaS Development</h3><p>Take a product idea from its first release to a platform your customers can use. I build customer portals, internal tools and multi-tenant SaaS, with APIs and integrations that fit how your team works.</p><a href="#contact" data-interest="Product or SaaS development">Discuss a product ↗</a></article>
-        <article class="card reveal"><span class="glyph" aria-hidden="true">✳</span><h3>Websites &amp; landing pages</h3><p>Portfolio sites, business websites and campaign landing pages that work across devices and give visitors a clear next step.</p><a href="#contact" data-interest="Website or landing page">Discuss a website ↗</a></article>
-        <article class="card reveal"><span class="glyph" aria-hidden="true">⌘</span><h3>Technical consulting</h3><p>Get help scoping a product, reviewing your architecture, planning integrations or deciding what to build first.</p><a href="#contact" data-interest="Technical consulting">Discuss consulting ↗</a></article>
-        <article class="card reveal"><span class="glyph" aria-hidden="true">↗</span><h3>Paid Campaigns &amp; Lead Generation</h3><p>I help businesses and marketing teams launch paid ads, build landing pages for each campaign, track inquiries and route leads into a CRM for follow-up.</p><a href="#contact" data-interest="Paid campaigns or lead generation">Discuss a campaign ↗</a></article>
+      <div class="service-list">
+        <article class="service-row reveal"><h3>Product &amp; SaaS Development</h3><p>Take a product idea from its first release to a platform your customers can use. I build customer portals, internal tools and multi-tenant SaaS, with APIs and integrations that fit how your team works.</p><a href="#contact" data-interest="Product or SaaS development">Discuss a product ↗</a></article>
+        <article class="service-row reveal"><h3>Websites &amp; landing pages</h3><p>Portfolio sites, business websites and campaign landing pages that work across devices and give visitors a clear next step.</p><a href="#contact" data-interest="Website or landing page">Discuss a website ↗</a></article>
+        <article class="service-row reveal"><h3>Technical consulting</h3><p>Get help scoping a product, reviewing your architecture, planning integrations or deciding what to build first.</p><a href="#contact" data-interest="Technical consulting">Discuss consulting ↗</a></article>
+        <article class="service-row reveal"><h3>Paid Campaigns &amp; Lead Generation</h3><p>I help businesses and marketing teams launch paid ads, build landing pages for each campaign, track inquiries and route leads into a CRM for follow-up.</p><a href="#contact" data-interest="Paid campaigns or lead generation">Discuss a campaign ↗</a></article>
       </div>
     </section>
     <section class="experience section" id="experience"><div class="wrap">
@@ -79,10 +63,6 @@
       <a class="text-link reveal" href="https://github.com/anilsolankar01">Browse my GitHub ↗</a>
     </div></section>
     <section class="section wrap about" id="about">
-      <div class="about-portraits reveal">
-        <figure class="portrait about-photo"><img src="./assets/about.jpg" width="1000" height="1500" loading="lazy" alt="Anil leaning on a wooden chair in the studio"></figure>
-        <figure class="portrait about-inset"><img src="./assets/detail.jpg" width="1000" height="1500" loading="lazy" alt="Anil seated behind a wooden chair, with his wristwatch in view"></figure>
-      </div>
       <div class="about-copy">
         <p class="eyebrow reveal">03 / About</p>
         <h2 class="reveal">Hi, I’m <em>Anil.</em></h2>

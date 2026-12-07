@@ -22,44 +22,26 @@ addEventListener('resize', updateProgress);
 updateProgress();
 
 const portraitArt = document.querySelector('.hero-art');
-const portraitDeck = document.querySelector('.portrait-deck');
-const portraitPrints = [...portraitDeck.querySelectorAll('.print')];
-const portraitControls = document.querySelector('.portrait-controls');
-const portraitCount = document.querySelector('.portrait-count');
-let activePortrait = 0;
-
-for (const button of portraitControls.querySelectorAll('[data-step]')) {
-  button.addEventListener('click', () => {
-    const total = portraitPrints.length;
-    activePortrait = (activePortrait + Number(button.dataset.step) + total) % total;
-    const depths = ['front', 'left', 'right'];
-    portraitPrints.forEach((print, index) => {
-      const position = (index - activePortrait + total) % total;
-      print.dataset.depth = depths[position];
-      if (position === 0) print.removeAttribute('aria-hidden');
-      else print.setAttribute('aria-hidden', 'true');
-    });
-    portraitCount.textContent = `${activePortrait + 1} / ${total}`;
-  });
-}
-portraitControls.hidden = false;
+const portrait = document.querySelector('.portrait-frame');
+const emberState = { spread: 0 };
+let paintEmbers = () => {};
 
 portraitArt.addEventListener('pointermove', (event) => {
   if (event.pointerType !== 'mouse' || motionPreference.matches) return;
-  const bounds = portraitArt.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - .5;
-  const y = (event.clientY - bounds.top) / bounds.height - .5;
-  portraitDeck.style.setProperty('--deck-x', `${-18 * y}deg`);
-  portraitDeck.style.setProperty('--deck-y', `${22 * x}deg`);
+  const bounds = portrait.getBoundingClientRect();
+  portrait.style.setProperty('--light-x', `${100 * (event.clientX - bounds.left) / bounds.width}%`);
+  portrait.style.setProperty('--light-y', `${100 * (event.clientY - bounds.top) / bounds.height}%`);
+  portrait.style.setProperty('--light-strength', '1');
 });
 portraitArt.addEventListener('pointerleave', () => {
-  portraitDeck.style.removeProperty('--deck-x');
-  portraitDeck.style.removeProperty('--deck-y');
+  for (const property of ['--light-x', '--light-y', '--light-strength']) {
+    portrait.style.removeProperty(property);
+  }
 });
 
 if (!motionPreference.matches) {
   startScrollAnimations().catch(console.warn);
-  startOrbit().catch(console.warn);
+  startEmbers().catch(console.warn);
 }
 
 async function startScrollAnimations() {
@@ -83,92 +65,109 @@ async function startScrollAnimations() {
         }),
       });
     }
-    gsap.to('.portrait-parallax', {
-      yPercent: 7, rotation: -5,
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.7 },
+    const scroll = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.hero-art',
+        start: 'center 57%',
+        end: 'bottom 18%',
+        scrub: .45,
+      },
+      onUpdate: () => paintEmbers(),
     });
+    scroll.to(portrait, { '--crop': '0%', '--zoom': 1, duration: .48, ease: 'none' }, 0);
+    scroll.to(portrait, { '--edge-fade': '32%', duration: .58, ease: 'none' }, .42);
+    scroll.fromTo(emberState, { spread: 0 }, { spread: 1, duration: .62, ease: 'none' }, .38);
+    return () => {
+      emberState.spread = 0;
+      paintEmbers();
+    };
   });
 }
 
-async function startOrbit() {
+async function startEmbers() {
   const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js');
-  const art = document.querySelector('.hero-art');
-  const mount = document.querySelector('.orbit');
+  const mount = document.querySelector('.portrait-embers');
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   } catch {
     return;
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 50);
-  camera.position.z = 8;
-  const rings = new THREE.Group();
-  scene.add(rings);
-
-  function makeRing(radius, tube, color, opacity) {
-    const geometry = new THREE.TorusGeometry(radius, tube, 8, 140);
-    const material = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
-    const mesh = new THREE.Mesh(geometry, material);
-    rings.add(mesh);
-    return mesh;
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+  camera.position.z = 3;
+  const count = 380;
+  const positions = new Float32Array(count * 3);
+  const drifts = new Float32Array(count * 2);
+  const seeds = new Float32Array(count);
+  for (let index = 0; index < count; index++) {
+    const direction = index % 2 ? 1 : -1;
+    const y = Math.random() * 1.88 - .94;
+    const edge = Math.random();
+    positions[index * 3] = direction * (.76 + edge * .08);
+    positions[index * 3 + 1] = y;
+    drifts[index * 2] = direction * (.10 + Math.random() * .26);
+    drifts[index * 2 + 1] = -(.16 + Math.random() * .72);
+    seeds[index] = Math.random();
   }
 
-  const primary = makeRing(1.95, 0.012, 0xffb638, 0.9);
-  primary.rotation.set(1.12, -0.2, 0.4);
-  const secondary = makeRing(2.08, 0.005, 0xffd58b, 0.55);
-  secondary.rotation.set(1.05, 0.24, -0.4);
-  const glow = makeRing(1.95, 0.035, 0xff822b, 0.16);
-  glow.rotation.copy(primary.rotation);
-  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffedc7 }));
-  rings.add(spark);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('drift', new THREE.BufferAttribute(drifts, 2));
+  geometry.setAttribute('seed', new THREE.BufferAttribute(seeds, 1));
 
-  mount.append(renderer.domElement);
-  let visible = false;
-  let targetX = 0;
-  let targetY = 0;
-
-  function render(time) {
-    const seconds = time / 1000;
-    const scroll = Math.min(1, Math.max(0, -art.getBoundingClientRect().top / art.offsetHeight));
-    rings.rotation.x += (targetY * 0.24 - rings.rotation.x) * 0.06;
-    rings.rotation.y += (targetX * 0.3 + scroll - rings.rotation.y) * 0.06;
-    rings.rotation.z = 0.15 + Math.sin(seconds * 0.45) * 0.15;
-    spark.position.set(Math.cos(seconds * 0.7) * 1.95, Math.sin(seconds * 0.7) * 1.95, 0);
-    spark.position.applyEuler(primary.rotation);
-    renderer.render(scene, camera);
-  }
-
-  function resize() {
-    const { clientWidth: width, clientHeight: height } = mount;
-    if (!width || !height) return;
-    camera.aspect = width / height;
-    camera.position.z = Math.max(8, 7.1 / camera.aspect);
-    camera.updateProjectionMatrix();
-    renderer.setSize(width, height, false);
-    render(performance.now());
-  }
-
-  function syncMotion() {
-    art.classList.toggle('has-webgl', !motionPreference.matches);
-    mount.hidden = motionPreference.matches;
-    renderer.setAnimationLoop(visible && !document.hidden && !motionPreference.matches ? render : null);
-  }
-
-  art.addEventListener('pointermove', (event) => {
-    const bounds = art.getBoundingClientRect();
-    targetX = 2 * (event.clientX - bounds.left) / bounds.width - 1;
-    targetY = 2 * (event.clientY - bounds.top) / bounds.height - 1;
+  const material = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: { spread: { value: 0 }, density: { value: 1 } },
+    vertexShader: `
+      uniform float spread;
+      uniform float density;
+      attribute vec2 drift;
+      attribute float seed;
+      varying float opacity;
+      varying float tint;
+      void main() {
+        float life = clamp((spread - seed * .34) / .66, 0.0, 1.0);
+        vec3 point = position;
+        point.xy += drift * life;
+        point.x += sin(life * 9.0 + seed * 17.0) * life * .065;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(point, 1.0);
+        gl_PointSize = (2.2 + seed * 7.0) * density * (1.0 - life * .48);
+        opacity = smoothstep(0.0, .15, life) * (1.0 - smoothstep(.48, 1.0, life));
+        tint = seed;
+      }`,
+    fragmentShader: `
+      varying float opacity;
+      varying float tint;
+      void main() {
+        float radius = length(gl_PointCoord - vec2(.5));
+        float glow = 1.0 - smoothstep(.09, .5, radius);
+        vec3 color = mix(vec3(1.0, .26, .035), vec3(1.0, .87, .48), tint);
+        gl_FragColor = vec4(color, glow * glow * opacity);
+      }`,
   });
-  art.addEventListener('pointerleave', () => { targetX = 0; targetY = 0; });
-  new ResizeObserver(resize).observe(art);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    syncMotion();
-  }).observe(art);
-  motionPreference.addEventListener('change', syncMotion);
-  document.addEventListener('visibilitychange', syncMotion);
+  const embers = new THREE.Points(geometry, material);
+  embers.frustumCulled = false;
+  scene.add(embers);
+  mount.append(renderer.domElement);
+
+  paintEmbers = () => {
+    if (motionPreference.matches || document.hidden) return;
+    material.uniforms.spread.value = emberState.spread;
+    renderer.render(scene, camera);
+  };
+
+  const resize = () => {
+    const density = Math.min(devicePixelRatio || 1, 1.6);
+    renderer.setPixelRatio(density);
+    material.uniforms.density.value = density;
+    renderer.setSize(mount.clientWidth, mount.clientHeight, false);
+    paintEmbers();
+  };
+  new ResizeObserver(resize).observe(mount);
+  document.addEventListener('visibilitychange', paintEmbers);
   resize();
-  syncMotion();
 }
