@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=amber-portrait">
+  <link rel="stylesheet" href="./styles.css?v=service-details">
   <script defer src="./site.js?v=amber-portrait"></script>
   <script defer src="./cursor.js?v=copper-gold"></script>
 </head>
@@ -48,10 +48,46 @@
       <p class="eyebrow reveal">01 / Services</p>
       <h2 class="reveal">What we can <em>build.</em></h2>
       <div class="service-list">
-        <article class="service-row reveal"><h3>Product &amp; SaaS Development</h3><p>Take a product idea from its first release to a platform your customers can use. I build customer portals, internal tools and multi-tenant SaaS, with APIs and integrations that fit how your team works.</p><a href="#contact" data-interest="Product or SaaS development">Discuss a product ↗</a></article>
-        <article class="service-row reveal"><h3>Websites &amp; landing pages</h3><p>Portfolio sites, business websites and campaign landing pages that work across devices and give visitors a clear next step.</p><a href="#contact" data-interest="Website or landing page">Discuss a website ↗</a></article>
-        <article class="service-row reveal"><h3>Technical consulting</h3><p>Get help scoping a product, reviewing your architecture, planning integrations or deciding what to build first.</p><a href="#contact" data-interest="Technical consulting">Discuss consulting ↗</a></article>
-        <article class="service-row reveal"><h3>Paid Campaigns &amp; Lead Generation</h3><p>I help businesses and marketing teams launch paid ads, build landing pages for each campaign, track inquiries and route leads into a CRM for follow-up.</p><a href="#contact" data-interest="Paid campaigns or lead generation">Discuss a campaign ↗</a></article>
+        <article class="service-row reveal">
+          <h3>Product &amp; SaaS Development</h3>
+          <div class="service-detail">
+            <p>Build a first release, launch a customer portal, or replace spreadsheet-heavy workflows with an internal tool. I can design the database, build the app, and connect it to your existing systems.</p>
+            <p class="service-stack">Ruby on Rails · React · TypeScript · PostgreSQL · REST APIs · Multi-tenant architecture · CRM integrations</p>
+          </div>
+          <a href="#contact" data-interest="Product or SaaS development">Discuss a product ↗</a>
+        </article>
+        <article class="service-row reveal">
+          <h3>Websites &amp; landing pages</h3>
+          <div class="service-detail">
+            <p>Launch a business site, product launch page, or lead capture page that works across devices. I can handle the build, search and social previews, and analytics setup.</p>
+            <p class="service-stack">Next.js · React · Responsive layouts · Accessibility · SEO metadata · Open Graph · Analytics</p>
+          </div>
+          <a href="#contact" data-interest="Website or landing page">Discuss a website ↗</a>
+        </article>
+        <article class="service-row reveal">
+          <h3>Interactive 3D &amp; Data Visualization</h3>
+          <div class="service-detail">
+            <p>Let customers rotate a product, explain a process with an animated diagram, or give users a dashboard they can explore. I build 3D scenes, animated SVG or isometric illustrations, and interactive charts, including 3D graphs when depth helps explain the data.</p>
+            <p class="service-stack">Three.js · WebGL · GSAP · ScrollTrigger · SVG animation · Interactive dashboards · Reduced-motion support</p>
+          </div>
+          <a href="#contact" data-interest="Interactive 3D or data visualization">Discuss an interactive build ↗</a>
+        </article>
+        <article class="service-row reveal">
+          <h3>Technical consulting</h3>
+          <div class="service-detail">
+            <p>Get a second opinion on your architecture, a plan for a tricky integration, or help diagnosing slow pages and APIs. I can turn the findings into a prioritized plan your team can implement.</p>
+            <p class="service-stack">System design · API design · PostgreSQL query tuning · Redis caching · Docker · AWS S3 · GitHub Actions</p>
+          </div>
+          <a href="#contact" data-interest="Technical consulting">Discuss consulting ↗</a>
+        </article>
+        <article class="service-row reveal">
+          <h3>Paid Campaigns &amp; Lead Generation</h3>
+          <div class="service-detail">
+            <p>Launch Facebook and Instagram campaigns, build landing pages for each offer, and connect inquiries to your CRM. I can set up tracking so your team can see which campaigns generate leads.</p>
+            <p class="service-stack">Meta Ads Manager · Meta Pixel · UTM tagging · GA4 conversion events · CRM lead routing</p>
+          </div>
+          <a href="#contact" data-interest="Paid campaigns or lead generation">Discuss a campaign ↗</a>
+        </article>
       </div>
     </section>
     <section class="experience section" id="experience"><div class="wrap">
@@ -74,7 +110,7 @@
       <div><p class="eyebrow reveal">04 / Contact</p><h2 class="reveal">Have a project<br><em>in mind?</em></h2><p class="lede reveal">Tell me what you’re building, what you need help with and when you’d like to start.</p></div>
       <form class="contact-form reveal">
         <label for="interest">I’m interested in</label>
-        <select id="interest" name="interest"><option>Product or SaaS development</option><option>Website or landing page</option><option>Technical consulting</option><option>Paid campaigns or lead generation</option><option>Something else</option></select>
+        <select id="interest" name="interest"><option>Product or SaaS development</option><option>Website or landing page</option><option>Interactive 3D or data visualization</option><option>Technical consulting</option><option>Paid campaigns or lead generation</option><option>Something else</option></select>
         <label for="brief">Project brief</label>
         <textarea id="brief" name="brief" rows="4" placeholder="A few lines about your idea, timeline or goals…"></textarea>
         <button class="button" type="submit">Open email draft <span aria-hidden="true">↗</span></button>

@@ -61,8 +61,9 @@ nav a:hover,.text-link:hover,.service-row a:hover,.footer a:hover { color: var(-
 .stack-strip b { color: var(--accent); font-size: 9px; }
 .section { padding-block: clamp(70px, 11vw, 155px); }
 .service-list { margin-top: 40px; border-bottom: 1px solid var(--line); }
-.service-row { display: grid; grid-template-columns: 1fr 1.25fr auto; align-items: center; gap: clamp(16px, 3vw, 42px); padding-block: clamp(22px, 4vw, 42px); border-top: 1px solid var(--line); }
+.service-row { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr) minmax(130px, .55fr); align-items: start; gap: clamp(16px, 3vw, 42px); padding-block: clamp(22px, 4vw, 42px); border-top: 1px solid var(--line); }
 .service-row p,.experience-row p:not(.big):not(.row-label) { color: var(--muted); max-width: 55ch; }
+.service-detail .service-stack { margin-top: 10px; color: var(--accent-hover); font-size: .875rem; }
 .service-row a { color: var(--accent); font-weight: 700; justify-self: start; }
 .experience { background: radial-gradient(ellipse at 70% 0,#30241d,transparent 65%), #1a191b; border-block: 1px solid var(--line); }
 .experience h2 { margin-bottom: 42px; }
