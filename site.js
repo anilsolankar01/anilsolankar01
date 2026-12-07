@@ -21,6 +21,42 @@ addEventListener('scroll', updateProgress, { passive: true });
 addEventListener('resize', updateProgress);
 updateProgress();
 
+const portraitArt = document.querySelector('.hero-art');
+const portraitDeck = document.querySelector('.portrait-deck');
+const portraitPrints = [...portraitDeck.querySelectorAll('.print')];
+const portraitControls = document.querySelector('.portrait-controls');
+const portraitCount = document.querySelector('.portrait-count');
+let activePortrait = 0;
+
+for (const button of portraitControls.querySelectorAll('[data-step]')) {
+  button.addEventListener('click', () => {
+    const total = portraitPrints.length;
+    activePortrait = (activePortrait + Number(button.dataset.step) + total) % total;
+    const depths = ['front', 'left', 'right'];
+    portraitPrints.forEach((print, index) => {
+      const position = (index - activePortrait + total) % total;
+      print.dataset.depth = depths[position];
+      if (position === 0) print.removeAttribute('aria-hidden');
+      else print.setAttribute('aria-hidden', 'true');
+    });
+    portraitCount.textContent = `${activePortrait + 1} / ${total}`;
+  });
+}
+portraitControls.hidden = false;
+
+portraitArt.addEventListener('pointermove', (event) => {
+  if (event.pointerType !== 'mouse' || motionPreference.matches) return;
+  const bounds = portraitArt.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - .5;
+  const y = (event.clientY - bounds.top) / bounds.height - .5;
+  portraitDeck.style.setProperty('--deck-x', `${-18 * y}deg`);
+  portraitDeck.style.setProperty('--deck-y', `${22 * x}deg`);
+});
+portraitArt.addEventListener('pointerleave', () => {
+  portraitDeck.style.removeProperty('--deck-x');
+  portraitDeck.style.removeProperty('--deck-y');
+});
+
 if (!motionPreference.matches) {
   startScrollAnimations().catch(console.warn);
   startOrbit().catch(console.warn);
@@ -47,8 +83,8 @@ async function startScrollAnimations() {
         }),
       });
     }
-    gsap.to('.hero-portrait', {
-      yPercent: 9, rotation: -3,
+    gsap.to('.portrait-parallax', {
+      yPercent: 7, rotation: -5,
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.7 },
     });
   });
