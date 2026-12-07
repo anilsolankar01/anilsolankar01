@@ -5,6 +5,8 @@
   if (!context) return;
 
   const palette = ['#ffb638', '#ffd58b', '#ff8538', '#fff3d6'];
+  // Trail colors, from the oldest point to the cursor tip.
+  const trailColors = [[219, 83, 36], [255, 180, 48], [255, 243, 214]];
   const trail = [];
   const sparks = [];
   let previous = null;
@@ -33,6 +35,16 @@
     clear();
   }
 
+  function trailColor(freshness) {
+    const position = freshness * (trailColors.length - 1);
+    const index = Math.min(Math.floor(position), trailColors.length - 2);
+    const mix = position - index;
+    const channels = trailColors[index].map((start, channel) =>
+      Math.round(start + (trailColors[index + 1][channel] - start) * mix)
+    );
+    return `rgb(${channels.join(', ')})`;
+  }
+
   function draw(time) {
     frame = 0;
     clear();
@@ -42,16 +54,20 @@
       const from = trail[index - 1];
       const to = trail[index];
       if (to.first) continue;
-      const fade = Math.max(0, 1 - (time - from.time) / 420);
+      if (from.x === to.x && from.y === to.y) continue;
+      const fade = Math.max(0, Math.min(1, 1 - (time - from.time) / 420));
+      const tipFade = Math.max(0, Math.min(1, 1 - (time - to.time) / 420));
+      const gradient = context.createLinearGradient(from.x, from.y, to.x, to.y);
+      gradient.addColorStop(0, trailColor(fade));
+      gradient.addColorStop(1, trailColor(tipFade));
       context.globalAlpha = fade * 0.42;
-      context.strokeStyle = '#f79c31';
+      context.strokeStyle = gradient;
       context.lineWidth = 2 + fade * 7;
       context.beginPath();
       context.moveTo(from.x, from.y);
       context.lineTo(to.x, to.y);
       context.stroke();
       context.globalAlpha = fade * 0.88;
-      context.strokeStyle = '#ffe4ad';
       context.lineWidth = 0.5 + fade * 1.4;
       context.stroke();
     }
