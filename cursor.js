@@ -4,9 +4,9 @@
   const context = canvas.getContext('2d');
   if (!context) return;
 
-  const palette = ['#ffb638', '#ffd58b', '#ff8538', '#fff3d6'];
+  const palette = ['#baff66', '#d4ffd4', '#a789ff', '#eafff1'];
   // Trail colors, from the oldest point to the cursor tip.
-  const trailColors = [[219, 83, 36], [255, 180, 48], [255, 243, 214]];
+  const trailColors = [[139, 94, 231], [148, 255, 152], [233, 255, 244]];
   const trail = [];
   const sparks = [];
   let previous = null;

@@ -168,7 +168,7 @@ async function startEmbers() {
       void main() {
         float radius = length(gl_PointCoord - vec2(.5));
         float glow = 1.0 - smoothstep(.09, .5, radius);
-        vec3 color = mix(vec3(1.0, .26, .035), vec3(1.0, .87, .48), tint);
+        vec3 color = mix(vec3(.58, .30, 1.0), vec3(.62, 1.0, .77), tint);
         gl_FragColor = vec4(color, glow * glow * opacity);
       }`,
   });

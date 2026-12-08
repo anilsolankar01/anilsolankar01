@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#121316">
+  <meta name="theme-color" content="#0a0c0c">
   <meta name="description" content="Anil Solankar, freelance full-stack developer. Product and SaaS development, websites, technical consulting, and paid campaign support.">
   <title>Anil Solankar — Full-stack developer & consultant</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=wide-menu">
-  <script defer src="./site.js?v=compact-services"></script>
-  <script defer src="./cursor.js?v=copper-gold"></script>
+  <script defer src="./site.js?v=lime-workflow"></script>
+  <script defer src="./workflow.js"></script>
+  <link rel="stylesheet" href="./workflow.css">
+  <script defer src="./cursor.js?v=lime-workflow"></script>
 </head>
 <body id="top">
   <canvas class="cursor-fx" aria-hidden="true"></canvas>
@@ -60,7 +62,7 @@
         <p class="lede intro">I build SaaS products, web platforms and websites, and help teams turn campaign traffic into leads they can follow up with.</p>
         <div class="hero-links intro">
           <a class="button" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#workflow">Try the workflow demo <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="hero-art">
@@ -71,6 +73,28 @@
       </div>
     </section>
     <div class="stack-strip" aria-label="Core technologies"><div class="wrap"><span>Ruby on Rails</span><b>✦</b><span>Next.js</span><b>✦</b><span>React</span><b>✦</b><span>TypeScript</span><b>✦</b><span>PostgreSQL</span></div></div>
+    <section class="workflow section" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap workflow-layout">
+        <div class="workflow-copy">
+          <p class="eyebrow reveal">Interactive demo</p>
+          <h2 class="reveal" id="workflow-title">See a workflow <em>come alive.</em></h2>
+          <p class="lede reveal">Follow a simulated refund request from intake to review and handoff.</p>
+          <div class="workflow-panel">
+            <div class="workflow-toolbar"><span>Refund request</span><button class="button workflow-run" type="button" disabled>Run demo</button></div>
+            <div class="workflow-steps" aria-label="Workflow stages">
+              <button type="button" aria-pressed="true" disabled>Intake</button>
+              <button type="button" aria-pressed="false" disabled>Review</button>
+              <button type="button" aria-pressed="false" disabled>Handoff</button>
+            </div>
+            <p class="workflow-status" role="status">An inquiry comes in. The workflow records the order and the reason for the request.</p>
+          </div>
+        </div>
+        <div class="workflow-visual" aria-hidden="true">
+          <div class="workflow-fallback"></div>
+          <div class="workflow-particles"></div>
+        </div>
+      </div>
+    </section>
     <section class="section services" id="services" tabindex="-1" aria-labelledby="services-title">
       <div class="wrap services-layout">
         <div class="services-intro">
@@ -284,9 +308,9 @@
           <svg class="experience-graph reveal" viewBox="0 0 560 205" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="graph-glow" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#ad5221"/>
-                <stop offset="56%" stop-color="#ffb638"/>
-                <stop offset="100%" stop-color="#fff1c7"/>
+                <stop offset="0%" stop-color="#704bdc"/>
+                <stop offset="56%" stop-color="#aaff82"/>
+                <stop offset="100%" stop-color="#ddfff0"/>
               </linearGradient>
             </defs>
             <path class="graph-grid" d="M23,101 135,37 M82,114 194,50 M141,127 253,63 M200,140 312,76 M259,153 371,89 M318,166 430,102 M377,179 489,115 M436,192 548,128 M23,101 436,192 M51,85 464,176 M79,69 492,160 M107,53 520,144 M135,37 548,128"/>
