@@ -11,8 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=wide-menu">
   <script defer src="./site.js?v=lime-workflow"></script>
-  <script defer src="./workflow.js"></script>
-  <link rel="stylesheet" href="./workflow.css">
+  <script defer src="./service-particles.js"></script>
   <script defer src="./cursor.js?v=lime-workflow"></script>
 </head>
 <body id="top">
@@ -62,7 +61,7 @@
         <p class="lede intro">I build SaaS products, web platforms and websites, and help teams turn campaign traffic into leads they can follow up with.</p>
         <div class="hero-links intro">
           <a class="button" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#workflow">Try the workflow demo <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#services">Explore services <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="hero-art">
@@ -73,34 +72,17 @@
       </div>
     </section>
     <div class="stack-strip" aria-label="Core technologies"><div class="wrap"><span>Ruby on Rails</span><b>✦</b><span>Next.js</span><b>✦</b><span>React</span><b>✦</b><span>TypeScript</span><b>✦</b><span>PostgreSQL</span></div></div>
-    <section class="workflow section" id="workflow" aria-labelledby="workflow-title">
-      <div class="wrap workflow-layout">
-        <div class="workflow-copy">
-          <p class="eyebrow reveal">Interactive demo</p>
-          <h2 class="reveal" id="workflow-title">See a workflow <em>come alive.</em></h2>
-          <p class="lede reveal">Follow a simulated refund request from intake to review and handoff.</p>
-          <div class="workflow-panel">
-            <div class="workflow-toolbar"><span>Refund request</span><button class="button workflow-run" type="button" disabled>Run demo</button></div>
-            <div class="workflow-steps" aria-label="Workflow stages">
-              <button type="button" aria-pressed="true" disabled>Intake</button>
-              <button type="button" aria-pressed="false" disabled>Review</button>
-              <button type="button" aria-pressed="false" disabled>Handoff</button>
-            </div>
-            <p class="workflow-status" role="status">An inquiry comes in. The workflow records the order and the reason for the request.</p>
-          </div>
-        </div>
-        <div class="workflow-visual" aria-hidden="true">
-          <div class="workflow-fallback"></div>
-          <div class="workflow-particles"></div>
-        </div>
-      </div>
-    </section>
     <section class="section services" id="services" tabindex="-1" aria-labelledby="services-title">
       <div class="wrap services-layout">
         <div class="services-intro">
-          <p class="eyebrow">Services</p>
-          <h2 id="services-title">What we can <em>build.</em></h2>
-          <p class="lede">From building your product to planning how customers find it, I cover software, design, marketing, and property launches. For projects that span several services, I can help you define the scope.</p>
+          <div class="services-copy">
+            <p class="eyebrow">Services</p>
+            <h2 id="services-title">What we can <em>build.</em></h2>
+            <p class="lede">From building your product to planning how customers find it, I cover software, design, marketing, and property launches. For projects that span several services, I can help you define the scope.</p>
+          </div>
+          <div class="services-art" aria-hidden="true">
+            <div class="services-particles"></div>
+          </div>
         </div>
         <div class="service-list">
           <article class="service-entry" tabindex="-1" id="product-saas">
