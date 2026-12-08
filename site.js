@@ -67,10 +67,6 @@ async function startScrollAnimations() {
   ]);
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.fromTo('.service-line', { '--service-progress': 0 }, {
-      '--service-progress': 1, ease: 'none',
-      scrollTrigger: { trigger: '.service-list', start: 'top 72%', end: 'bottom 65%', scrub: .45 },
-    });
     for (const entry of document.querySelectorAll('.service-entry')) {
       ScrollTrigger.create({ trigger: entry, start: 'top 72%', end: 'bottom 48%', toggleClass: 'is-active' });
     }
