@@ -1,4 +1,20 @@
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const servicesNav = document.querySelector('.services-nav');
+servicesNav.addEventListener('click', (event) => {
+  if (event.target.closest('a')) {
+    servicesNav.open = false;
+    servicesNav.querySelector('summary').focus({ preventScroll: true });
+  }
+});
+document.addEventListener('click', (event) => {
+  if (!servicesNav.contains(event.target)) servicesNav.open = false;
+});
+servicesNav.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && servicesNav.open) {
+    servicesNav.open = false;
+    servicesNav.querySelector('summary').focus();
+  }
+});
 const contactForm = document.querySelector('.contact-form');
 const interest = document.querySelector('#interest');
 for (const link of document.querySelectorAll('[data-interest]')) {

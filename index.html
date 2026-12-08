@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=portrait-wide">
-  <script defer src="./site.js?v=portrait-blend"></script>
+  <link rel="stylesheet" href="./styles.css?v=services-menu">
+  <script defer src="./site.js?v=services-menu"></script>
   <script defer src="./cursor.js?v=copper-gold"></script>
 </head>
 <body id="top">
@@ -19,7 +19,34 @@
   <header class="header">
     <a class="brand" href="#top" aria-label="Anil Solankar, home">AS<span>.</span></a>
     <nav aria-label="Main navigation">
-      <a href="#services">Services</a><a href="#experience">Experience</a><a href="#about">About</a>
+      <details class="services-nav">
+        <summary>Services <span aria-hidden="true">⌄</span></summary>
+        <div class="services-menu">
+          <a class="services-menu-all" href="#services">View all services <span aria-hidden="true">↗</span></a>
+          <div>
+            <p>Product &amp; engineering</p>
+            <a href="#product-saas">Product &amp; SaaS Development</a>
+            <a href="#websites">Websites &amp; landing pages</a>
+            <a href="#ui-ux">UI/UX Design</a>
+            <a href="#crm-ai">CRM Solutions &amp; AI Chatbots</a>
+            <a href="#technical-consulting">Technical consulting</a>
+          </div>
+          <div>
+            <p>Marketing &amp; brand</p>
+            <a href="#paid-campaigns">Paid Campaigns &amp; Lead Generation</a>
+            <a href="#seo">SEO &amp; Search Visibility</a>
+            <a href="#social-influencer">Social Media &amp; Influencer Marketing</a>
+            <a href="#email-sms">Email &amp; Bulk SMS Marketing</a>
+            <a href="#brand">Brand Strategy &amp; Identity</a>
+            <a href="#events-media">Experiential Events, Outdoor &amp; Radio</a>
+          </div>
+          <div>
+            <p>Real estate</p>
+            <a href="#real-estate-marketing">Real Estate Marketing &amp; Consulting</a>
+            <a href="#partner-portals">Channel Partner Portals &amp; Token Booking</a>
+          </div>
+        </div>
+      </details><a href="#experience">Experience</a><a href="#about">About</a>
     </nav>
     <a class="header-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
   </header>
@@ -44,7 +71,7 @@
       </div>
     </section>
     <div class="stack-strip" aria-label="Core technologies"><div class="wrap"><span>Ruby on Rails</span><b>✦</b><span>Next.js</span><b>✦</b><span>React</span><b>✦</b><span>TypeScript</span><b>✦</b><span>PostgreSQL</span></div></div>
-    <section class="section services" id="services" aria-labelledby="services-title">
+    <section class="section services" id="services" tabindex="-1" aria-labelledby="services-title">
       <div class="wrap services-layout">
         <div class="services-intro">
           <p class="eyebrow">Services</p>
@@ -58,7 +85,7 @@
         </div>
         <div class="service-list">
           <span class="service-line" aria-hidden="true"></span>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="product-saas">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="m16 3 12 7v12l-12 7-12-7V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7v6"/></svg></div>
             <div class="service-content">
               <h3>Product &amp; SaaS Development</h3>
@@ -75,7 +102,7 @@
               <a href="#contact" data-interest="Product or SaaS development">Discuss a product <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="websites">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 11h26M7 8h1m3 0h1m1 8-4 3 4 3m6-6 4 3-4 3"/></svg></div>
             <div class="service-content">
               <h3>Websites &amp; landing pages</h3>
@@ -92,7 +119,7 @@
               <a href="#contact" data-interest="Website or landing page">Discuss a website <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="technical-consulting">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 8h18M7 16h18M7 24h18"/><circle cx="12" cy="8" r="3"/><circle cx="21" cy="16" r="3"/><circle cx="15" cy="24" r="3"/></svg></div>
             <div class="service-content">
               <h3>Technical consulting</h3>
@@ -109,7 +136,7 @@
               <a href="#contact" data-interest="Technical consulting">Discuss consulting <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="paid-campaigns">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 27h24M7 23l6-7 5 3 8-11m-6 0h6v6"/></svg></div>
             <div class="service-content">
               <h3>Paid Campaigns &amp; Lead Generation</h3>
@@ -125,7 +152,7 @@
               <a href="#contact" data-interest="Paid campaigns or lead generation">Discuss a campaign <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="ui-ux">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 8h22v16H5zM5 13h22M11 13v11"/></svg></div>
             <div class="service-content">
               <h3>UI/UX Design</h3>
@@ -139,7 +166,7 @@
               <a href="#contact" data-interest="UI/UX design">Discuss this service <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="crm-ai">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 5h22v16H15l-6 5v-5H5zM10 12h12m-12 4h7"/></svg></div>
             <div class="service-content">
               <h3>CRM Solutions &amp; AI Chatbots</h3>
@@ -153,7 +180,7 @@
               <a href="#contact" data-interest="CRM or AI chatbot">Discuss this service <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="seo">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="7"/><path d="m19 19 7 7"/></svg></div>
             <div class="service-content">
               <h3>SEO &amp; Search Visibility</h3>
@@ -167,7 +194,7 @@
               <a href="#contact" data-interest="SEO">Discuss this service <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="social-influencer">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 8h22v16H5zM5 13h22M11 13v11"/></svg></div>
             <div class="service-content">
               <h3>Social Media &amp; Influencer Marketing</h3>
@@ -181,7 +208,7 @@
               <a href="#contact" data-interest="Social media or influencer marketing">Discuss this service <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="email-sms">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 5h22v16H15l-6 5v-5H5zM10 12h12m-12 4h7"/></svg></div>
             <div class="service-content">
               <h3>Email &amp; Bulk SMS Marketing</h3>
@@ -195,7 +222,7 @@
               <a href="#contact" data-interest="Email or bulk SMS">Discuss this service <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="brand">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="7"/><path d="m19 19 7 7"/></svg></div>
             <div class="service-content">
               <h3>Brand Strategy &amp; Identity</h3>
@@ -209,7 +236,7 @@
               <a href="#contact" data-interest="Brand strategy or identity">Discuss this service <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="events-media">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 8h22v16H5zM5 13h22M11 13v11"/></svg></div>
             <div class="service-content">
               <h3>Experiential Events, Outdoor &amp; Radio</h3>
@@ -223,7 +250,7 @@
               <a href="#contact" data-interest="Events, outdoor or radio advertising">Discuss this service <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="real-estate-marketing">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 5h22v16H15l-6 5v-5H5zM10 12h12m-12 4h7"/></svg></div>
             <div class="service-content">
               <h3>Real Estate Marketing &amp; Consulting</h3>
@@ -237,7 +264,7 @@
               <a href="#contact" data-interest="Real estate marketing or consulting">Discuss this service <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-entry">
+          <article class="service-entry" tabindex="-1" id="partner-portals">
             <div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="7"/><path d="m19 19 7 7"/></svg></div>
             <div class="service-content">
               <h3>Channel Partner Portals &amp; Token Booking</h3>

@@ -25,6 +25,16 @@ em { font-style: normal; color: var(--accent); }
 .brand span,.header-cta span,.text-link span { color: var(--accent); }
 nav { display: flex; gap: clamp(12px, 4vw, 50px); color: var(--muted); }
 nav a:hover,.text-link:hover,.footer a:hover { color: var(--accent-hover); }
+.services-nav { position: relative; }
+.services-nav summary { cursor: pointer; list-style: none; }
+.services-nav summary::-webkit-details-marker { display: none; }
+.services-nav summary span { margin-left: 3px; color: var(--accent); }
+.services-nav summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.services-menu { position: absolute; top: calc(100% + 14px); left: 0; translate: -40% 0; width: min(550px, 92vw); max-height: min(67svh, 520px); overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #1d1917; box-shadow: 0 14px 35px #0008; }
+.services-menu p { color: var(--accent-hover); font-size: .8rem; font-weight: 700; margin: 0 7px 4px; }
+.services-menu a { display: block; padding: 6px 7px; border-radius: 4px; }
+.services-menu a:hover,.services-menu a:focus-visible { background: #35281c; }
+.services-menu .services-menu-all { grid-column: 1 / -1; color: var(--text); font-weight: 700; border-bottom: 1px solid var(--line); }
 .header-cta { border: 1px solid var(--line); border-radius: 100px; padding: 7px 16px; white-space: nowrap; }
 .header-cta:hover { border-color: var(--accent); }
 .progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 12; background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none; }
@@ -129,6 +139,8 @@ textarea { resize: vertical; }
 .email { overflow-wrap: anywhere; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-block: 24px; color: var(--muted); font-size: 14px; }
 @media (max-width: 760px) {
+  .services-nav { position: static; }
+  .services-menu { top: 100%; left: 18px; right: 18px; width: auto; translate: none; }
   .hero { align-items: start; min-height: auto; padding-block: 47px clamp(290px, 86vw, 450px); }
   .hero-art { inset: auto 5% 0; height: clamp(310px, 91vw, 490px); }
   .portrait-frame {
